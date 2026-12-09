@@ -22,14 +22,60 @@
     <section class="collection-section" aria-label="Flower letters">
       <div class="collection-bar">
         <span class="collection-label">collection</span>
-        <span class="collection-count" id="collectionCount">2 letters</span>
+        <div class="collection-actions">
+          <button
+            type="button"
+            class="ctrl-btn customizer-toggle"
+            id="btnToggleCustomizer"
+            aria-expanded="false"
+            aria-controls="customizerPanel"
+          >✦ Customize link</button>
+          <span class="collection-count" id="collectionCount">2 letters</span>
+        </div>
       </div>
+
+      <section class="customizer-panel" id="customizerPanel" hidden aria-label="Customize shareable link">
+        <div class="customizer-grid">
+          <div class="customizer-field">
+            <span class="customizer-label">Flower</span>
+            <div class="customizer-pills" id="customFlowerGroup" role="group" aria-label="Select flower"></div>
+          </div>
+
+          <div class="customizer-field">
+            <span class="customizer-label">Theme <span class="customizer-theme-name" id="customThemeName"></span></span>
+            <div class="customizer-dots" id="customThemeGroup" role="group" aria-label="Select color theme"></div>
+          </div>
+        </div>
+
+        <div class="customizer-field">
+          <label class="customizer-label" for="customMessageInput">
+            Message <span class="customizer-hint">(blank = "for you", max 24 chars)</span>
+          </label>
+          <input
+            type="text"
+            id="customMessageInput"
+            class="customizer-input"
+            maxlength="24"
+            placeholder="for you"
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+
+        <div class="customizer-output">
+          <code class="customizer-url" id="customUrlPreview">/rose</code>
+          <div class="customizer-btns">
+            <button type="button" class="ctrl-btn" id="btnCopyCustomLink">Copy link</button>
+            <a href="/rose" class="ctrl-btn ctrl-link customizer-open" id="btnOpenCustomLink">Open →</a>
+          </div>
+        </div>
+      </section>
 
       <div class="letter-list" id="flowerList"></div>
     </section>
 
     <footer class="landing-footer">
-      <span>tap anywhere for sparkles &nbsp;·&nbsp; press <kbd>1</kbd>–<kbd>4</kbd> inside any letter for themes</span>
+      <span>tap anywhere for sparkles &nbsp;·&nbsp; hover a card to preview &nbsp;·&nbsp; press <kbd>1</kbd>–<kbd>4</kbd> inside for themes</span>
     </footer>
   </main>
 

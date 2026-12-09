@@ -20,13 +20,36 @@
         { name: "Midnight Violet", color: "#c72eeb" },
         { name: "Golden Velvet", color: "#ff8f1f" }
       ],
-      ascii: [
-        "  .-.",
-        " (@♥@)",
-        "  `-´",
-        "  \\|/",
-        "   |"
-      ].join("\n")
+      asciiFrames: [
+        [
+          "    .",
+          "   (♥)",
+          "    |",
+          "   \\|/",
+          "    |"
+        ].join("\n"),
+        [
+          "  . - .",
+          " ( @♥@ )",
+          "  `-.-´",
+          "   \\|/",
+          "    |"
+        ].join("\n"),
+        [
+          "✦ .-.",
+          " (@♥@)",
+          "  `-´ ✦",
+          "  \\|/",
+          "   |"
+        ].join("\n"),
+        [
+          " *.-.",
+          " (@♥@)*",
+          "  `-´",
+          "  \\|/",
+          "   |"
+        ].join("\n")
+      ]
     },
     {
       index: "02",
@@ -42,13 +65,36 @@
         { name: "Midnight Violet", color: "#cc38eb" },
         { name: "Golden Velvet", color: "#ff9e24" }
       ],
-      ascii: [
-        " /\\|/\\",
-        "(  ♥  )",
-        " \\___/",
-        "  \\ /",
-        "  \\|/"
-      ].join("\n")
+      asciiFrames: [
+        [
+          "   .",
+          "  /|\\",
+          "  \\|/",
+          "  \\ /",
+          "  \\|/"
+        ].join("\n"),
+        [
+          "  /|\\",
+          " ( ♥ )",
+          "  \\_/",
+          "  \\ /",
+          "  \\|/"
+        ].join("\n"),
+        [
+          "✦/\\|/\\",
+          "(  ♥  )",
+          " \\___/✦",
+          "  \\ /",
+          "  \\|/"
+        ].join("\n"),
+        [
+          " */\\|/\\",
+          "(  ♥  )*",
+          " \\___/",
+          "  \\ /",
+          "  \\|/"
+        ].join("\n")
+      ]
     }
   ];
 
@@ -69,7 +115,10 @@
       count.textContent = label;
     }
 
+    const reduceMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fragment = document.createDocumentFragment();
+    const cardAnimators = [];
 
     FLOWERS.forEach((flower, idx) => {
       const card = createEl("a", "letter-card");
@@ -80,7 +129,8 @@
 
       const preview = createEl("div", "letter-preview");
       preview.setAttribute("aria-hidden", "true");
-      const pre = createEl("pre", "letter-ascii", flower.ascii);
+      const frames = flower.asciiFrames;
+      const pre = createEl("pre", "letter-ascii", frames[2] || frames[0]);
       preview.appendChild(pre);
 
       const body = createEl("div", "letter-body");
@@ -115,9 +165,193 @@
       card.appendChild(preview);
       card.appendChild(body);
       fragment.appendChild(card);
+
+      if (!reduceMotion && frames.length > 1) {
+        let hoverTimer = null;
+        let idleTick = idx % 2;
+
+        const showFrame = (fIdx) => {
+          pre.textContent = frames[fIdx % frames.length];
+        };
+
+        const startHoverBloom = () => {
+          clearInterval(hoverTimer);
+          let step = 0;
+          showFrame(0);
+          hoverTimer = setInterval(() => {
+            step += 1;
+            if (step < frames.length) {
+              showFrame(step);
+            } else {
+              // Alternate gently between the last two bloomed sparkle frames
+              const tail = frames.length >= 2 ? (step % 2 === 0 ? frames.length - 2 : frames.length - 1) : 0;
+              showFrame(tail);
+            }
+          }, 240);
+        };
+
+        const stopHoverBloom = () => {
+          clearInterval(hoverTimer);
+          hoverTimer = null;
+          showFrame(frames.length >= 2 ? frames.length - 2 : 0);
+        };
+
+        card.addEventListener("pointerenter", startHoverBloom);
+        card.addEventListener("focus", startHoverBloom);
+        card.addEventListener("pointerleave", stopHoverBloom);
+        card.addEventListener("blur", stopHoverBloom);
+
+        cardAnimators.push(() => {
+          if (hoverTimer !== null) return;
+          idleTick = 1 - idleTick;
+          const tail = frames.length >= 2 ? (idleTick === 0 ? frames.length - 2 : frames.length - 1) : 0;
+          showFrame(tail);
+        });
+      }
     });
 
     list.replaceChildren(fragment);
+
+    if (!reduceMotion && cardAnimators.length > 0) {
+      setInterval(() => {
+        if (document.hidden) return;
+        cardAnimators.forEach((fn) => fn());
+      }, 1050);
+    }
+  }
+
+  function initLinkCustomizer() {
+    const btnToggle = document.getElementById("btnToggleCustomizer");
+    const panel = document.getElementById("customizerPanel");
+    const flowerGroup = document.getElementById("customFlowerGroup");
+    const themeGroup = document.getElementById("customThemeGroup");
+    const themeNameEl = document.getElementById("customThemeName");
+    const msgInput = document.getElementById("customMessageInput");
+    const urlPreview = document.getElementById("customUrlPreview");
+    const btnCopy = document.getElementById("btnCopyCustomLink");
+    const btnOpen = document.getElementById("btnOpenCustomLink");
+
+    if (!btnToggle || !panel || !flowerGroup || !themeGroup || !msgInput || !urlPreview || !btnCopy || !btnOpen) {
+      return;
+    }
+
+    let selectedFlowerIdx = 0;
+    let selectedThemeIdx = 0;
+    let copyTimer = null;
+
+    function buildRelativeUrl() {
+      const flower = FLOWERS[selectedFlowerIdx] || FLOWERS[0];
+      const params = new URLSearchParams();
+      if (selectedThemeIdx > 0) {
+        params.set("theme", String(selectedThemeIdx + 1));
+      }
+      const cleanMsg = msgInput.value.replace(/[\r\n\t]+/g, " ").trim().slice(0, 24);
+      if (cleanMsg && cleanMsg !== "for you") {
+        params.set("msg", cleanMsg);
+      }
+      const qs = params.toString();
+      return qs ? `${flower.href}?${qs}` : flower.href;
+    }
+
+    function syncPreview() {
+      const flower = FLOWERS[selectedFlowerIdx] || FLOWERS[0];
+      const theme = flower.themes[selectedThemeIdx] || flower.themes[0];
+      const relUrl = buildRelativeUrl();
+
+      panel.style.setProperty("--panel-accent", theme.color);
+      if (themeNameEl) {
+        themeNameEl.textContent = `· ${theme.name}`;
+      }
+
+      urlPreview.textContent = relUrl;
+      btnOpen.href = relUrl;
+    }
+
+    function renderThemeDots() {
+      const flower = FLOWERS[selectedFlowerIdx] || FLOWERS[0];
+      const frag = document.createDocumentFragment();
+      flower.themes.forEach((theme, idx) => {
+        const dot = createEl("button", "theme-dot");
+        dot.type = "button";
+        dot.style.setProperty("--dot", theme.color);
+        dot.title = `${idx + 1}: ${theme.name}`;
+        dot.setAttribute("aria-label", `${idx + 1}: ${theme.name}`);
+        dot.classList.toggle("active", idx === selectedThemeIdx);
+        dot.addEventListener("click", () => {
+          selectedThemeIdx = idx;
+          Array.from(themeGroup.children).forEach((el, i) => {
+            el.classList.toggle("active", i === selectedThemeIdx);
+          });
+          syncPreview();
+        });
+        frag.appendChild(dot);
+      });
+      themeGroup.replaceChildren(frag);
+    }
+
+    function renderFlowerButtons() {
+      const frag = document.createDocumentFragment();
+      FLOWERS.forEach((flower, idx) => {
+        const btn = createEl("button", "ctrl-btn", flower.title);
+        btn.type = "button";
+        btn.classList.toggle("is-active", idx === selectedFlowerIdx);
+        btn.addEventListener("click", () => {
+          selectedFlowerIdx = idx;
+          Array.from(flowerGroup.children).forEach((el, i) => {
+            el.classList.toggle("is-active", i === selectedFlowerIdx);
+          });
+          renderThemeDots();
+          syncPreview();
+        });
+        frag.appendChild(btn);
+      });
+      flowerGroup.replaceChildren(frag);
+    }
+
+    btnToggle.addEventListener("click", () => {
+      const nextOpen = panel.hidden;
+      panel.hidden = !nextOpen;
+      btnToggle.setAttribute("aria-expanded", String(nextOpen));
+      btnToggle.classList.toggle("is-active", nextOpen);
+      if (nextOpen) {
+        msgInput.focus();
+      }
+    });
+
+    msgInput.addEventListener("input", syncPreview);
+
+    btnCopy.addEventListener("click", async () => {
+      const relUrl = buildRelativeUrl();
+      const fullUrl = new URL(relUrl, window.location.origin).href;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(fullUrl);
+        } else {
+          const tmp = document.createElement("textarea");
+          tmp.value = fullUrl;
+          tmp.setAttribute("readonly", "");
+          tmp.style.position = "fixed";
+          tmp.style.opacity = "0";
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+        }
+        btnCopy.textContent = "Copied ✓";
+        btnCopy.classList.add("is-active");
+      } catch {
+        btnCopy.textContent = "Copy failed";
+      }
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        btnCopy.textContent = "Copy link";
+        btnCopy.classList.remove("is-active");
+      }, 1800);
+    });
+
+    renderFlowerButtons();
+    renderThemeDots();
+    syncPreview();
   }
 
   function initAmbientBackground() {
@@ -263,7 +497,7 @@
     window.addEventListener("resize", resize);
 
     document.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("a, button")) return;
+      if (e.target.closest("a, button, input, label, .customizer-panel")) return;
       spawnBurst(e.clientX, e.clientY);
     });
 
@@ -281,5 +515,6 @@
   }
 
   renderFlowerList();
+  initLinkCustomizer();
   initAmbientBackground();
 })();

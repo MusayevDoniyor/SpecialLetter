@@ -130,6 +130,7 @@ FPS     = 60          # kadr chastotasi
 ```
 
 - `THEMES` ro'yxatida 4 ta tayyor rang palitrasi bor: `Classic Crimson` / `Classic Tulip`, `Sakura Blush`, `Midnight Violet`, `Golden Velvet`.
+- **Shaxsiylashtirilgan URL parametrlar (Web)**: Linkka `?msg=matn` (yoki `"for Name"` uchun `?to=Name`, maks. 24 belgi) va `?theme=1..4` qo'shish mumkin — yoki `/` sahifasidagi **✦ Customize link** tugmasi orqali tayyor link yasab nusxalash mumkin (bo'sh qolsa default `"for you"` saqlanadi).
 
 ---
 

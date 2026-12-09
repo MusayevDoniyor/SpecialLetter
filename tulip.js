@@ -1,7 +1,12 @@
 (() => {
   "use strict";
 
-  const MESSAGE = "for you";
+  const PARAMS = new URLSearchParams(window.location.search);
+  const RAW_MSG = (PARAMS.get("msg") || (PARAMS.get("to") ? `for ${PARAMS.get("to")}` : "") || "for you")
+    .replace(/[\r\n\t]+/g, " ")
+    .trim()
+    .slice(0, 24);
+  const MESSAGE = RAW_MSG || "for you";
   const SPEED = 1.5;
   const RAMP = " .,:;-~=+*ox%#&@";
   const EXTRA = "♥*+·-|_✦~";
@@ -581,7 +586,7 @@
     }
 
     drawText(t, ey0) {
-      const spaced = MESSAGE.split("").join(" ");
+      const spaced = MESSAGE.length <= 10 ? MESSAGE.split("").join(" ") : MESSAGE;
       const n = spaced.length;
       const [r, cMid] = this.cell(0.0, ey0 + 0.80 * ENV_H);
       const c0 = cMid - Math.floor(n / 2);
@@ -1286,7 +1291,10 @@
   const themeDots = Array.from(document.querySelectorAll(".theme-dot"));
 
   let scene = null;
-  let themeIdx = 0;
+  const rawTheme = Number.parseInt(PARAMS.get("theme") || "", 10);
+  let themeIdx = Number.isInteger(rawTheme) && rawTheme >= 1 && rawTheme <= THEMES.length
+    ? rawTheme - 1
+    : 0;
   let t0 = performance.now() / 1000;
   let paused = false;
   let pauseT = 0;
@@ -1428,6 +1436,7 @@
   });
 
   resizeScene();
+  setTheme(themeIdx);
   bumpHudIdle();
 
   function frame() {
