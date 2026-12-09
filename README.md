@@ -32,9 +32,10 @@
 
 ## 🌐 &nbsp;Open Live (No Setup Needed)
 
-👉 **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)**
+- 🌹 **Rose Edition:** **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)**
+- 🌷 **Tulip Edition:** **[special-letter-opal.vercel.app/tulip](https://special-letter-opal.vercel.app/tulip)**
 
-Runs directly in any desktop or mobile browser at **60 FPS** on HTML5 Canvas with GPU-accelerated bloom glow, interactive click/tap heart bursts, and instant theme switching.
+Both run directly in any desktop or mobile browser at **60 FPS** on HTML5 Canvas with GPU-accelerated bloom glow, interactive click/tap heart bursts, and instant theme switching.
 
 ---
 
@@ -50,7 +51,7 @@ Runs directly in any desktop or mobile browser at **60 FPS** on HTML5 Canvas wit
 | ⌨️ | The words **f o r &nbsp; y o u** are typed inside with a soft shimmer |
 | 🖱️ | A cursor comes to unseal the heart |
 | 💗 | The flap lifts, hearts burst & float upward |
-| 🌹 | A layered rose rises and blooms |
+| 🌹 / 🌷 | A layered **rose** (`love_letter.py` / `/`) or sweeping **tulip** (`tulip_letter.py` / `/tulip`) rises and blooms |
 | ✨ | Golden rays, sparkles, and drifting petals fill the night |
 
 </td>
@@ -99,23 +100,25 @@ python -m venv .venv
 pip install numpy pillow
 
 # 3. Launch the window ♥
-python love_letter.py
+python love_letter.py    # 🌹 Rose edition
+python tulip_letter.py   # 🌷 Tulip edition
 ```
 
 Export still PNG frames at exact timestamps:
 
 ```bash
 python love_letter.py --snap 3.5,8.0
+python tulip_letter.py --snap 3.5,8.0
 ```
 
 > [!TIP]
-> You can also preview the web version locally with `python -m http.server 4173` and visit `http://localhost:4173`.
+> You can also preview the web versions locally with `python -m http.server 4173` and visit `http://localhost:4173` (Rose) or `http://localhost:4173/tulip.html` (Tulip).
 
 ---
 
 ## 🖋️ &nbsp;Customization
 
-In both [app.js](app.js) and [love_letter.py](love_letter.py), `"for you"` stays at the heart of the envelope:
+In [app.js](app.js), [tulip.js](tulip.js), [love_letter.py](love_letter.py), and [tulip_letter.py](tulip_letter.py), `"for you"` stays at the heart of the envelope:
 
 ```python
 MESSAGE = "for you"   # kept intact as the signature message
@@ -123,7 +126,7 @@ SPEED   = 1.5         # higher = faster, lower = slower and dreamier
 FPS     = 60          # target frame rate
 ```
 
-- **4 Built-in Palettes** in `THEMES`: `Classic Crimson`, `Sakura Blush`, `Midnight Violet`, and `Golden Velvet`.
+- **4 Built-in Palettes** in `THEMES`: `Classic Crimson` / `Classic Tulip`, `Sakura Blush`, `Midnight Violet`, and `Golden Velvet`.
 
 ---
 

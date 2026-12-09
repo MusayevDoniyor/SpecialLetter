@@ -32,9 +32,10 @@
 
 ## 🌐 &nbsp;Onlayn ko'rish (hech narsa o'rnatmasdan)
 
-👉 **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)**
+- 🌹 **Atirgul (Rose) versiyasi:** **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)**
+- 🌷 **Lola (Tulip) versiyasi:** **[special-letter-opal.vercel.app/tulip](https://special-letter-opal.vercel.app/tulip)**
 
-Istalgan telefon yoki kompyuter brauzerida **60 FPS** da silliq ishlaydi: GPU-tezlashtirilgan nur (*bloom*), ekranga bosganda chiqadigan yurakcha uchqunlari va 4 ta rang temasi mavjud.
+Ikkalasi ham istalgan telefon yoki kompyuter brauzerida **60 FPS** da silliq ishlaydi: GPU-tezlashtirilgan nur (*bloom*), ekranga bosganda chiqadigan yurakcha uchqunlari va 4 ta rang temasi mavjud.
 
 ---
 
@@ -50,7 +51,7 @@ Istalgan telefon yoki kompyuter brauzerida **60 FPS** da silliq ishlaydi: GPU-te
 | ⌨️ | Ichida **f o r &nbsp; y o u** so'zlari mayin jilva bilan yoziladi |
 | 🖱️ | Kichkina kursor kelib yurakchani bosadi |
 | 💗 | Konvert ochilib, yurakchalar uchib chiqadi |
-| 🌹 | Qavat-qavat atirgul ko'tarilib gullaydi |
+| 🌹 / 🌷 | Qavat-qavat **atirgul** (`love_letter.py` / `/`) yoki nafis **lola** (`tulip_letter.py` / `/tulip`) ko'tarilib gullaydi |
 | ✨ | Oltin nurlar, yulduzchalar va tushayotgan gulbarglar tunni bezaydi |
 
 </td>
@@ -99,23 +100,25 @@ python -m venv .venv
 pip install numpy pillow
 
 # 3. Ishga tushirish ♥
-python love_letter.py
+python love_letter.py    # 🌹 Atirgul (Rose) versiyasi
+python tulip_letter.py   # 🌷 Lola (Tulip) versiyasi
 ```
 
 Istalgan sekunddan PNG rasm saqlab olish uchun:
 
 ```bash
 python love_letter.py --snap 3.5,8.0
+python tulip_letter.py --snap 3.5,8.0
 ```
 
 > [!TIP]
-> Veb versiyasini lokalda ochish uchun: `python -m http.server 4173` va brauzerda `http://localhost:4173`.
+> Veb versiyalarini lokalda ochish uchun: `python -m http.server 4173` va brauzerda `http://localhost:4173` (Atirgul) yoki `http://localhost:4173/tulip.html` (Lola).
 
 ---
 
 ## 🖋️ &nbsp;Sozlash
 
-Ham [app.js](app.js), ham [love_letter.py](love_letter.py) ichida asosiy `"for you"` matni o'zgarishsiz saqlangan:
+[app.js](app.js), [tulip.js](tulip.js), [love_letter.py](love_letter.py) va [tulip_letter.py](tulip_letter.py) ichida asosiy `"for you"` matni o'zgarishsiz saqlangan:
 
 ```python
 MESSAGE = "for you"   # asosiy imzo matni
@@ -123,7 +126,7 @@ SPEED   = 1.5         # tezlik (katta = tezroq, kichik = sekinroq)
 FPS     = 60          # kadr chastotasi
 ```
 
-- `THEMES` ro'yxatida 4 ta tayyor rang palitrasi bor: `Classic Crimson`, `Sakura Blush`, `Midnight Violet`, `Golden Velvet`.
+- `THEMES` ro'yxatida 4 ta tayyor rang palitrasi bor: `Classic Crimson` / `Classic Tulip`, `Sakura Blush`, `Midnight Violet`, `Golden Velvet`.
 
 ---
 
