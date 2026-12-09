@@ -95,6 +95,91 @@
           "  \\|/"
         ].join("\n")
       ]
+    },
+    {
+      index: "03",
+      title: "Gift Box",
+      tag: "/gift",
+      href: "/gift",
+      description: "Untying ribbons, popping lid & a rotating surprise inside each replay",
+      accent: "#e62238",
+      glow: "rgba(230, 34, 56, 0.28)",
+      themes: [
+        { name: "Classic Noel", color: "#e62238" },
+        { name: "Winter Frost", color: "#479cff" },
+        { name: "Velvet Emerald", color: "#1fb86a" },
+        { name: "Midnight Gala", color: "#a84dff" }
+      ],
+      asciiFrames: [
+        [
+          "  _\\|/_",
+          " |==|==|",
+          " |  |  |",
+          " |__|__|"
+        ].join("\n"),
+        [
+          " ~\\ | /~",
+          "  _____",
+          " |  |  |",
+          " |__|__|"
+        ].join("\n"),
+        [
+          "  ✦ ♥ ✦",
+          " /_____/",
+          " |  |  |",
+          " |__|__|"
+        ].join("\n"),
+        [
+          "  * ♦ *",
+          " /_____/",
+          " |  |  |",
+          " |__|__|"
+        ].join("\n")
+      ]
+    },
+    {
+      index: "04",
+      title: "Pine Tree",
+      tag: "/tree",
+      href: "/tree",
+      description: "Decorated New Year tree with blinking ornaments, star & snowfall",
+      accent: "#24b85e",
+      glow: "rgba(36, 184, 94, 0.28)",
+      themes: [
+        { name: "Classic Pine", color: "#24b85e" },
+        { name: "Frosted Winter", color: "#5cc8ff" },
+        { name: "Golden Gala", color: "#ffaa2b" },
+        { name: "Northern Aurora", color: "#b85cff" }
+      ],
+      asciiFrames: [
+        [
+          "    .",
+          "   /^\\",
+          "  /   \\",
+          "   | |"
+        ].join("\n"),
+        [
+          "    *",
+          "   /^\\",
+          "  /*o \\",
+          " /o @ *\\",
+          "   | |"
+        ].join("\n"),
+        [
+          "   ✦*✦",
+          "   /^o\\",
+          "  /*✦ @\\",
+          " /@ * ♥\\",
+          "   | |"
+        ].join("\n"),
+        [
+          "   *✦*",
+          "   /@^\\",
+          "  /o* ✦\\",
+          " /✦ @ o\\",
+          "   | |"
+        ].join("\n")
+      ]
     }
   ];
 

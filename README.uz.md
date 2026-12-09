@@ -35,6 +35,8 @@
 - ✨ **Asosiy ro'yxat (Collection):** **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)** — istalgan gulni tanlab oching
 - 🌹 **Atirgul (Rose) versiyasi:** **[special-letter-opal.vercel.app/rose](https://special-letter-opal.vercel.app/rose)**
 - 🌷 **Lola (Tulip) versiyasi:** **[special-letter-opal.vercel.app/tulip](https://special-letter-opal.vercel.app/tulip)**
+- 🎁 **Sovg'a qutisi (Gift Box, Web):** **[special-letter-opal.vercel.app/gift](https://special-letter-opal.vercel.app/gift)** *(har safar har xil syurpriz)*
+- 🎄 **Archa (Pine Tree, Web):** **[special-letter-opal.vercel.app/tree](https://special-letter-opal.vercel.app/tree)** *(yonib turuvchi o'yinchoqlar va qor)*
 
 Barcha versiyalar istalgan telefon yoki kompyuter brauzerida **60 FPS** da silliq ishlaydi: GPU-tezlashtirilgan nur (*bloom*), ekranga bosganda chiqadigan yurakcha uchqunlari va 4 ta rang temasi mavjud.
 
@@ -113,7 +115,7 @@ python tulip_letter.py --snap 3.5,8.0
 ```
 
 > [!TIP]
-> Veb versiyalarini lokalda ochish uchun: `python -m http.server 4173` va brauzerda `http://localhost:4173` (Ro'yxat), `http://localhost:4173/rose.html` (Atirgul) yoki `http://localhost:4173/tulip.html` (Lola). `/rose` va `/tulip` ko'rinishidagi qisqa URL'lar Vercel'da [vercel.json](vercel.json) orqali avtomatik ishlaydi.
+> Veb versiyalarini lokalda ochish uchun: `python -m http.server 4173` va brauzerda `http://localhost:4173` (Ro'yxat), `/rose.html`, `/tulip.html`, `/gift.html` yoki `/tree.html`. `/rose`, `/tulip`, `/gift`, `/tree` ko'rinishidagi qisqa URL'lar Vercel'da [vercel.json](vercel.json) orqali avtomatik ishlaydi.
 >
 > Kelajakda asosiy sahifaga yangi gul qo'shish uchun uning `.html` / `.js` faylini yaratib, [gallery.js](gallery.js) ichidagi `FLOWERS` ro'yxatiga 1 ta obyekt qo'shish kifoya.
 

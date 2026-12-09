@@ -35,6 +35,8 @@
 - ✨ **Collection Hub:** **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)** — pick any flower letter from the list
 - 🌹 **Rose Edition:** **[special-letter-opal.vercel.app/rose](https://special-letter-opal.vercel.app/rose)**
 - 🌷 **Tulip Edition:** **[special-letter-opal.vercel.app/tulip](https://special-letter-opal.vercel.app/tulip)**
+- 🎁 **Gift Box Edition (Web):** **[special-letter-opal.vercel.app/gift](https://special-letter-opal.vercel.app/gift)** *(rotating surprise each replay)*
+- 🎄 **Pine Tree Edition (Web):** **[special-letter-opal.vercel.app/tree](https://special-letter-opal.vercel.app/tree)** *(blinking ornaments & snow)*
 
 Every edition runs directly in any desktop or mobile browser at **60 FPS** on HTML5 Canvas with GPU-accelerated bloom glow, interactive click/tap heart bursts, and instant theme switching.
 
@@ -113,7 +115,7 @@ python tulip_letter.py --snap 3.5,8.0
 ```
 
 > [!TIP]
-> You can also preview the web versions locally with `python -m http.server 4173` and visit `http://localhost:4173` (Collection), `http://localhost:4173/rose.html` (Rose), or `http://localhost:4173/tulip.html` (Tulip). Clean URLs (`/rose`, `/tulip`) work automatically on Vercel via [vercel.json](vercel.json).
+> You can also preview the web versions locally with `python -m http.server 4173` and visit `http://localhost:4173` (Collection), `/rose.html`, `/tulip.html`, `/gift.html`, or `/tree.html`. Clean URLs (`/rose`, `/tulip`, `/gift`, `/tree`) work automatically on Vercel via [vercel.json](vercel.json).
 >
 > To add a new flower edition to `/` later, create its `.html` + `.js` files and append one entry to `FLOWERS` in [gallery.js](gallery.js).
 
