@@ -6,11 +6,13 @@
     .replace(/[\r\n\t]+/g, " ")
     .trim()
     .slice(0, 24);
+  const RAW_FROM = (PARAMS.get("from") || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, 20);
+  const FROM = RAW_FROM || "anonym";
   const MESSAGE = RAW_MSG || "for you";
   const SPEED = 1.5;
   const RAMP = " .,:;-~=+*ox%#&@";
   const EXTRA = "♥*+·-|_✦~";
-  const CHARS = Array.from(new Set((RAMP + EXTRA + MESSAGE).split("")));
+  const CHARS = Array.from(new Set((RAMP + EXTRA + MESSAGE + "— " + FROM).split("")));
   const CHAR_INDEX = Object.fromEntries(CHARS.map((c, i) => [c, i]));
   const N_RAMP = RAMP.length;
 
@@ -1230,6 +1232,22 @@
       this.drawUserBursts(t);
       if (cursor) this.drawCursor(cursor[0], cursor[1], cursor[2]);
 
+      if (shine > 0.03) {
+        const sig = `— ${FROM}`;
+        const sr = Math.max(2, this.R - 6);
+        const sc0 = Math.max(1, Math.floor((this.C - sig.length) / 2));
+        const th = this.theme;
+        const col = [
+          lerp(th.paper[0], th.tulipLight[0], 0.45),
+          lerp(th.paper[1], th.tulipLight[1], 0.45),
+          lerp(th.paper[2], th.tulipLight[2], 0.45),
+        ];
+        const pulse = 0.72 + 0.18 * Math.sin(t * 2.0);
+        for (let i = 0; i < sig.length; i++) {
+          if (sig[i] !== " ") this.put(sr, sc0 + i, sig[i], col, clamp01(shine * pulse));
+        }
+      }
+
       const scrambleFrame = t < T_SLIDE_IN[1] + 0.4 / SPEED;
       const scrPhase = Math.floor(t * 24) % 64;
       for (let i = 0; i < this.N; i++) {
@@ -1330,7 +1348,9 @@
   const debugPill = document.getElementById("debugPill");
   const btnReplay = document.getElementById("btnReplay");
   const btnPause = document.getElementById("btnPause");
+  const btnSound = document.getElementById("btnSound");
   const btnFullscreen = document.getElementById("btnFullscreen");
+  const musicBox = window.SpecialLetterCore ? new window.SpecialLetterCore.MusicBox() : null;
   const btnHideHud = document.getElementById("btnHideHud");
   const btnShowHud = document.getElementById("btnShowHud");
   const themeDots = Array.from(document.querySelectorAll(".theme-dot"));
@@ -1407,6 +1427,7 @@
   function restart() {
     t0 = performance.now() / 1000;
     pauseT = 0;
+    if (musicBox) musicBox.reset();
     if (scene) scene.userBursts = [];
     bumpHudIdle();
   }
@@ -1461,6 +1482,12 @@
 
   btnReplay.addEventListener("click", restart);
   btnPause.addEventListener("click", togglePause);
+  if (btnSound && musicBox) {
+    btnSound.addEventListener("click", () => {
+      musicBox.toggle(btnSound);
+      bumpHudIdle();
+    });
+  }
   btnFullscreen.addEventListener("click", toggleFullscreen);
   btnHideHud.addEventListener("click", () => setHudHidden(true));
   btnShowHud.addEventListener("click", () => {
@@ -1480,6 +1507,7 @@
     const pxX = ((e.clientX - rect.left) / rect.width) * canvas.width;
     const pxY = ((e.clientY - rect.top) / rect.height) * canvas.height;
     scene.addClickBurst(pxX, pxY, currentT());
+    if (musicBox) musicBox.playTap();
     bumpHudIdle();
   });
 
@@ -1491,6 +1519,9 @@
       restart();
     } else if (k === "p" || k === "P") {
       togglePause();
+    } else if ((k === "m" || k === "M") && btnSound && musicBox) {
+      musicBox.toggle(btnSound);
+      bumpHudIdle();
     } else if (k === "f" || k === "F") {
       toggleFullscreen();
     } else if (k === "d" || k === "D") {
@@ -1519,6 +1550,7 @@
   function frame() {
     const start = performance.now();
     const t = currentT(start / 1000);
+    if (musicBox) musicBox.onTime(t, paused);
     if (scene) {
       scene.tiltX = lerp(scene.tiltX || 0, targetTiltX, 0.08);
       scene.tiltY = lerp(scene.tiltY || 0, targetTiltY, 0.08);

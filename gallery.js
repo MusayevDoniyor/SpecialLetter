@@ -353,6 +353,7 @@
     const themeGroup = document.getElementById("customThemeGroup");
     const themeNameEl = document.getElementById("customThemeName");
     const msgInput = document.getElementById("customMessageInput");
+    const fromInput = document.getElementById("customFromInput");
     const urlPreview = document.getElementById("customUrlPreview");
     const btnCopy = document.getElementById("btnCopyCustomLink");
     const btnOpen = document.getElementById("btnOpenCustomLink");
@@ -374,6 +375,12 @@
       const cleanMsg = msgInput.value.replace(/[\r\n\t]+/g, " ").trim().slice(0, 24);
       if (cleanMsg && cleanMsg !== "for you") {
         params.set("msg", cleanMsg);
+      }
+      if (fromInput) {
+        const cleanFrom = fromInput.value.replace(/[\r\n\t]+/g, " ").trim().slice(0, 20);
+        if (cleanFrom && cleanFrom.toLowerCase() !== "anonym") {
+          params.set("from", cleanFrom);
+        }
       }
       const qs = params.toString();
       return qs ? `${flower.href}?${qs}` : flower.href;
@@ -445,6 +452,7 @@
     });
 
     msgInput.addEventListener("input", syncPreview);
+    if (fromInput) fromInput.addEventListener("input", syncPreview);
 
     btnCopy.addEventListener("click", async () => {
       const relUrl = buildRelativeUrl();

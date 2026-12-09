@@ -109,11 +109,127 @@
       .trim()
       .slice(0, 24);
     const message = rawMsg || "for you";
+    const rawFrom = (params.get("from") || "")
+      .replace(/[\r\n\t]+/g, " ")
+      .trim()
+      .slice(0, 20);
+    const from = rawFrom || "anonym";
     const rawTheme = Number.parseInt(params.get("theme") || "", 10);
     const themeIdx = Number.isInteger(rawTheme) && rawTheme >= 1 && rawTheme <= themesLength
       ? rawTheme - 1
       : 0;
-    return { params, message, themeIdx };
+    return { params, message, from, themeIdx };
+  }
+
+  class MusicBox {
+    constructor() {
+      this.ctx = null;
+      this.enabled = false;
+      this.unsealPlayed = false;
+      this.bloomPlayed = false;
+      this.lastAmbient = -10;
+      this.ambientStep = 0;
+      // Gentle major-9th music-box scale (C5, E5, G5, B5, D6, E6, G6)
+      this.scale = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51, 1567.98];
+    }
+
+    _ensureCtx() {
+      if (this.ctx) {
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        return this.ctx;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        this.ctx = new AC();
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+      } catch {
+        this.ctx = null;
+      }
+      return this.ctx;
+    }
+
+    toggle(btn) {
+      this.enabled = !this.enabled;
+      if (this.enabled) {
+        this._ensureCtx();
+        this.playSequence([659.25, 987.77, 1318.51], 0.08, 0.045);
+      }
+      if (btn) {
+        btn.textContent = this.enabled ? "Sound: On" : "Sound";
+        btn.classList.toggle("is-active", this.enabled);
+      }
+      return this.enabled;
+    }
+
+    reset() {
+      this.unsealPlayed = false;
+      this.bloomPlayed = false;
+      this.lastAmbient = -10;
+    }
+
+    playNote(freq, delay = 0, gainPeak = 0.045, dur = 1.35) {
+      if (!this.enabled) return;
+      const ctx = this._ensureCtx();
+      if (!ctx) return;
+      const t0 = ctx.currentTime + delay;
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const g = ctx.createGain();
+
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, t0);
+
+      // Soft music-box bell overtone (2x harmonic)
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, t0);
+
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.22, t0);
+
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(gainPeak, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      osc1.connect(g);
+      osc2.connect(g2);
+      g2.connect(g);
+      g.connect(ctx.destination);
+
+      osc1.start(t0);
+      osc2.start(t0);
+      osc1.stop(t0 + dur + 0.03);
+      osc2.stop(t0 + dur + 0.03);
+    }
+
+    playSequence(freqs, step = 0.11, gainPeak = 0.045) {
+      freqs.forEach((f, idx) => this.playNote(f, idx * step, gainPeak, 1.5));
+    }
+
+    playTap() {
+      if (!this.enabled) return;
+      const f = this.scale[(this.ambientStep++) % this.scale.length];
+      this.playNote(f, 0, 0.038, 0.95);
+    }
+
+    onTime(t, paused) {
+      if (!this.enabled || paused) return;
+      if (!this.unsealPlayed && t >= T_CLICK) {
+        this.unsealPlayed = true;
+        this.playSequence([523.25, 659.25, 783.99, 987.77], 0.10, 0.045);
+      }
+      if (!this.bloomPlayed && t >= T_SHINE[0]) {
+        this.bloomPlayed = true;
+        this.playSequence([659.25, 783.99, 987.77, 1318.51, 1567.98], 0.11, 0.048);
+      }
+      if (t >= T_SHINE[0] + 1.2 && t - this.lastAmbient >= 1.9) {
+        this.lastAmbient = t;
+        const pattern = [0, 2, 4, 3, 5, 2, 4, 1];
+        const idx = pattern[(this.ambientStep++) % pattern.length];
+        this.playNote(this.scale[idx], 0, 0.026, 1.7);
+      }
+    }
   }
 
   class BaseScene {
@@ -122,9 +238,10 @@
       this.H = H;
       this.theme = options.theme;
       this.message = options.message || "for you";
+      this.from = options.from || parseParams(1).from;
 
       const extraChars = options.extraChars || "";
-      this.chars = Array.from(new Set((RAMP + BASE_EXTRA + extraChars + this.message).split("")));
+      this.chars = Array.from(new Set((RAMP + BASE_EXTRA + extraChars + this.message + "— " + this.from).split("")));
       this.charIndex = Object.fromEntries(this.chars.map((c, i) => [c, i]));
 
       const minDim = Math.min(W, H);
@@ -821,7 +938,29 @@
       return { hide, ey0, cFlap, heart, target, cursor };
     }
 
+    drawSignature(t, amt) {
+      if (amt <= 0.03) return;
+      const sig = `— ${this.from}`;
+      const r = Math.max(2, this.R - 6);
+      const c0 = Math.max(1, Math.floor((this.C - sig.length) / 2));
+      const th = this.theme;
+      const light = this.accentLight();
+      const col = [
+        lerp(th.paper[0], light[0], 0.45),
+        lerp(th.paper[1], light[1], 0.45),
+        lerp(th.paper[2], light[2], 0.45),
+      ];
+      const pulse = 0.72 + 0.18 * Math.sin(t * 2.0);
+      for (let i = 0; i < sig.length; i++) {
+        const ch = sig[i];
+        if (ch !== " ") {
+          this.put(r, c0 + i, ch, col, clamp01(amt * pulse));
+        }
+      }
+    }
+
     finalizeFrame(t, shine, displayCtx) {
+      this.drawSignature(t, shine);
       const scrambleFrame = t < T_SLIDE_IN[1] + 0.4 / SPEED;
       const scrPhase = Math.floor(t * 24) % 64;
       for (let i = 0; i < this.N; i++) {
@@ -923,13 +1062,15 @@
     const debugPill = document.getElementById("debugPill");
     const btnReplay = document.getElementById("btnReplay");
     const btnPause = document.getElementById("btnPause");
+    const btnSound = document.getElementById("btnSound");
     const btnFullscreen = document.getElementById("btnFullscreen");
     const btnHideHud = document.getElementById("btnHideHud");
     const btnShowHud = document.getElementById("btnShowHud");
     const themeDots = Array.from(document.querySelectorAll(".theme-dot"));
 
     const { themes, createScene, onReplay, onPointerDown, getDebugExtra } = config;
-    const { params, message, themeIdx: initialTheme } = parseParams(themes.length);
+    const { params, message, from, themeIdx: initialTheme } = parseParams(themes.length);
+    const musicBox = new MusicBox();
 
     let scene = null;
     let themeIdx = initialTheme;
@@ -991,7 +1132,8 @@
       const H = Math.max(320, Math.round(cssH * scale));
       canvas.width = W;
       canvas.height = H;
-      scene = createScene(W, H, themeIdx, message, params, scene);
+      scene = createScene(W, H, themeIdx, message, params, scene, from);
+      if (scene) scene.from = from;
     }
 
     function setTheme(idx) {
@@ -1004,6 +1146,7 @@
     function restart() {
       t0 = performance.now() / 1000;
       pauseT = 0;
+      musicBox.reset();
       if (scene) {
         scene.userBursts = [];
         if (onReplay) onReplay(scene);
@@ -1062,6 +1205,12 @@
 
     btnReplay.addEventListener("click", restart);
     btnPause.addEventListener("click", togglePause);
+    if (btnSound) {
+      btnSound.addEventListener("click", () => {
+        musicBox.toggle(btnSound);
+        bumpHudIdle();
+      });
+    }
     btnFullscreen.addEventListener("click", toggleFullscreen);
     btnHideHud.addEventListener("click", () => setHudHidden(true));
     btnShowHud.addEventListener("click", () => {
@@ -1091,6 +1240,7 @@
           t
         );
         if (onPointerDown) onPointerDown(wx, wy, t, scene);
+        musicBox.playTap();
       }
       if (paused) togglePause();
       bumpHudIdle();
@@ -1103,6 +1253,9 @@
         restart();
       } else if (k === "p") {
         togglePause();
+      } else if (k === "m" && btnSound) {
+        musicBox.toggle(btnSound);
+        bumpHudIdle();
       } else if (k === "f") {
         toggleFullscreen();
       } else if (k === "h") {
@@ -1131,6 +1284,7 @@
     function frame() {
       const start = performance.now();
       const t = currentT(start / 1000);
+      musicBox.onTime(t, paused);
       if (scene) {
         scene.tiltX = lerp(scene.tiltX || 0, targetTiltX, 0.08);
         scene.tiltY = lerp(scene.tiltY || 0, targetTiltY, 0.08);
@@ -1185,6 +1339,8 @@
     bezier,
     heartbeat,
     sdPolygon,
+    parseParams,
+    MusicBox,
     BaseScene,
     runApp,
   };

@@ -646,8 +646,8 @@ body.landing {
     flex: 1 1 0;
     justify-content: center;
     text-align: center;
-    font-size: 11px;
-    padding: 6px 4px;
+    font-size: 10.5px;
+    padding: 6px 2px;
     white-space: nowrap;
   }
 }
