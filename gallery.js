@@ -180,6 +180,47 @@
           "   | |"
         ].join("\n")
       ]
+    },
+    {
+      index: "05",
+      title: "Sakura",
+      tag: "/sakura",
+      href: "/sakura",
+      description: "Sweeping cherry blossom branch with 5-petal blooms & drifting wind petals",
+      accent: "#ff85b3",
+      glow: "rgba(255, 133, 179, 0.28)",
+      themes: [
+        { name: "Spring Sakura", color: "#ff85b3" },
+        { name: "Moonlight Blossom", color: "#d6b8ff" },
+        { name: "Sunset Peach", color: "#ff8a66" },
+        { name: "Midnight Neon", color: "#ff3dc2" }
+      ],
+      asciiFrames: [
+        [
+          "     .",
+          "   .-/",
+          "  /  ·",
+          " /"
+        ].join("\n"),
+        [
+          "   ✿ .",
+          "  .-/✿",
+          " / ✿",
+          "/"
+        ].join("\n"),
+        [
+          "  ✦✿ ❀",
+          " ✿-/✿",
+          " / ✿ ✦",
+          "/   ·"
+        ].join("\n"),
+        [
+          "  *✿ ✿",
+          " ❀-/❀*",
+          " / ✿ ·",
+          "/  ✿"
+        ].join("\n")
+      ]
     }
   ];
 

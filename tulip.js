@@ -325,6 +325,8 @@
       }
 
       this.userBursts = [];
+      this.tiltX = 0;
+      this.tiltY = 0;
 
       this.asciiCanvas = document.createElement("canvas");
       this.asciiCanvas.width = W;
@@ -394,13 +396,17 @@
       const fade = smooth(prog(t, 0.3, 2.2));
       if (fade <= 0) return;
       const th = this.theme;
+      const dc = Math.round(-(this.tiltX || 0) * 3.5);
+      const dr = Math.round(-(this.tiltY || 0) * 2.5);
       for (let i = 0; i < this.stars.length; i++) {
         const s = this.stars[i];
         const b = ((0.5 + 0.5 * Math.sin(t * s.sp + s.ph)) ** 3) * 0.58 * fade;
         if (b <= 0.06) continue;
         const ch = b > 0.50 ? "✦" : b > 0.36 ? "+" : b > 0.18 ? "·" : ".";
         const col = s.tint < 0.35 ? th.starWarm : s.tint < 0.55 ? WHITE : th.starAccent;
-        this.put(s.r, s.c, ch, col, b);
+        const rr = ((s.r + dr) % this.R + this.R) % this.R;
+        const cc = ((s.c + dc) % this.C + this.C) % this.C;
+        this.put(rr, cc, ch, col, b);
       }
     }
 
@@ -1290,9 +1296,16 @@
         }
       }
 
+      const px = Math.round((this.tiltX || 0) * 8);
+      const py = Math.round((this.tiltY || 0) * 6);
+      const gx = Math.round((this.tiltX || 0) * 14);
+      const gy = Math.round((this.tiltY || 0) * 10);
+
       displayCtx.globalCompositeOperation = "source-over";
       displayCtx.globalAlpha = 1;
-      displayCtx.drawImage(asciiCanvas, 0, 0);
+      displayCtx.fillStyle = "#000";
+      displayCtx.fillRect(0, 0, W, H);
+      displayCtx.drawImage(asciiCanvas, px, py);
 
       const sw = glowCanvas.width;
       const sh = glowCanvas.height;
@@ -1303,9 +1316,9 @@
 
       displayCtx.globalCompositeOperation = "lighter";
       displayCtx.globalAlpha = Math.min(1, 0.72 * bloomAmt);
-      displayCtx.drawImage(glowCanvas, 0, 0, W, H);
+      displayCtx.drawImage(glowCanvas, gx, gy, W, H);
       displayCtx.globalAlpha = Math.min(1, 0.55 * bloomAmt);
-      displayCtx.drawImage(glowCanvas, 0, 0, W, H);
+      displayCtx.drawImage(glowCanvas, gx, gy, W, H);
       displayCtx.globalCompositeOperation = "source-over";
       displayCtx.globalAlpha = 1;
     }
@@ -1334,6 +1347,35 @@
   let hudHidden = false;
   let lastFrameMs = 16.7;
   let idleTimer = null;
+  let targetTiltX = 0;
+  let targetTiltY = 0;
+  let baseBeta = null;
+  let baseGamma = null;
+  let gyroBound = false;
+
+  function bindGyroscope() {
+    if (gyroBound) return;
+    gyroBound = true;
+    window.addEventListener("deviceorientation", (e) => {
+      if (e.gamma === null || e.beta === null) return;
+      if (baseGamma === null || baseBeta === null) {
+        baseGamma = e.gamma;
+        baseBeta = e.beta;
+      }
+      targetTiltX = Math.max(-1, Math.min(1, (e.gamma - baseGamma) / 26));
+      targetTiltY = Math.max(-1, Math.min(1, (e.beta - baseBeta) / 26));
+    });
+  }
+
+  if (typeof DeviceOrientationEvent === "undefined" || typeof DeviceOrientationEvent.requestPermission !== "function") {
+    bindGyroscope();
+  }
+
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    targetTiltX = Math.max(-1, Math.min(1, window.innerWidth ? (e.clientX / window.innerWidth - 0.5) * 2 : 0));
+    targetTiltY = Math.max(-1, Math.min(1, window.innerHeight ? (e.clientY / window.innerHeight - 0.5) * 2 : 0));
+  });
 
   const currentT = (nowSec = performance.now() / 1000) => (paused ? pauseT : nowSec - t0);
 
@@ -1431,6 +1473,9 @@
 
   canvas.addEventListener("pointerdown", (e) => {
     if (!scene) return;
+    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+      DeviceOrientationEvent.requestPermission().then((res) => { if (res === "granted") bindGyroscope(); }).catch(() => {});
+    }
     const rect = canvas.getBoundingClientRect();
     const pxX = ((e.clientX - rect.left) / rect.width) * canvas.width;
     const pxY = ((e.clientY - rect.top) / rect.height) * canvas.height;
@@ -1474,6 +1519,10 @@
   function frame() {
     const start = performance.now();
     const t = currentT(start / 1000);
+    if (scene) {
+      scene.tiltX = lerp(scene.tiltX || 0, targetTiltX, 0.08);
+      scene.tiltY = lerp(scene.tiltY || 0, targetTiltY, 0.08);
+    }
     scene.render(t, displayCtx);
     const spent = performance.now() - start;
     lastFrameMs = lastFrameMs * 0.85 + spent * 0.15;
