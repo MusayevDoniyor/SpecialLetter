@@ -32,10 +32,11 @@
 
 ## 🌐 &nbsp;Open Live (No Setup Needed)
 
-- 🌹 **Rose Edition:** **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)**
+- ✨ **Collection Hub:** **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)** — pick any flower letter from the list
+- 🌹 **Rose Edition:** **[special-letter-opal.vercel.app/rose](https://special-letter-opal.vercel.app/rose)**
 - 🌷 **Tulip Edition:** **[special-letter-opal.vercel.app/tulip](https://special-letter-opal.vercel.app/tulip)**
 
-Both run directly in any desktop or mobile browser at **60 FPS** on HTML5 Canvas with GPU-accelerated bloom glow, interactive click/tap heart bursts, and instant theme switching.
+Every edition runs directly in any desktop or mobile browser at **60 FPS** on HTML5 Canvas with GPU-accelerated bloom glow, interactive click/tap heart bursts, and instant theme switching.
 
 ---
 
@@ -51,7 +52,7 @@ Both run directly in any desktop or mobile browser at **60 FPS** on HTML5 Canvas
 | ⌨️ | The words **f o r &nbsp; y o u** are typed inside with a soft shimmer |
 | 🖱️ | A cursor comes to unseal the heart |
 | 💗 | The flap lifts, hearts burst & float upward |
-| 🌹 / 🌷 | A layered **rose** (`love_letter.py` / `/`) or sweeping **tulip** (`tulip_letter.py` / `/tulip`) rises and blooms |
+| 🌹 / 🌷 | A layered **rose** (`love_letter.py` / `/rose`) or sweeping **tulip** (`tulip_letter.py` / `/tulip`) rises and blooms |
 | ✨ | Golden rays, sparkles, and drifting petals fill the night |
 
 </td>
@@ -112,7 +113,9 @@ python tulip_letter.py --snap 3.5,8.0
 ```
 
 > [!TIP]
-> You can also preview the web versions locally with `python -m http.server 4173` and visit `http://localhost:4173` (Rose) or `http://localhost:4173/tulip.html` (Tulip).
+> You can also preview the web versions locally with `python -m http.server 4173` and visit `http://localhost:4173` (Collection), `http://localhost:4173/rose.html` (Rose), or `http://localhost:4173/tulip.html` (Tulip). Clean URLs (`/rose`, `/tulip`) work automatically on Vercel via [vercel.json](vercel.json).
+>
+> To add a new flower edition to `/` later, create its `.html` + `.js` files and append one entry to `FLOWERS` in [gallery.js](gallery.js).
 
 ---
 

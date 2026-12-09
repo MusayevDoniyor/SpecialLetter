@@ -32,10 +32,11 @@
 
 ## 🌐 &nbsp;Onlayn ko'rish (hech narsa o'rnatmasdan)
 
-- 🌹 **Atirgul (Rose) versiyasi:** **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)**
+- ✨ **Asosiy ro'yxat (Collection):** **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)** — istalgan gulni tanlab oching
+- 🌹 **Atirgul (Rose) versiyasi:** **[special-letter-opal.vercel.app/rose](https://special-letter-opal.vercel.app/rose)**
 - 🌷 **Lola (Tulip) versiyasi:** **[special-letter-opal.vercel.app/tulip](https://special-letter-opal.vercel.app/tulip)**
 
-Ikkalasi ham istalgan telefon yoki kompyuter brauzerida **60 FPS** da silliq ishlaydi: GPU-tezlashtirilgan nur (*bloom*), ekranga bosganda chiqadigan yurakcha uchqunlari va 4 ta rang temasi mavjud.
+Barcha versiyalar istalgan telefon yoki kompyuter brauzerida **60 FPS** da silliq ishlaydi: GPU-tezlashtirilgan nur (*bloom*), ekranga bosganda chiqadigan yurakcha uchqunlari va 4 ta rang temasi mavjud.
 
 ---
 
@@ -51,7 +52,7 @@ Ikkalasi ham istalgan telefon yoki kompyuter brauzerida **60 FPS** da silliq ish
 | ⌨️ | Ichida **f o r &nbsp; y o u** so'zlari mayin jilva bilan yoziladi |
 | 🖱️ | Kichkina kursor kelib yurakchani bosadi |
 | 💗 | Konvert ochilib, yurakchalar uchib chiqadi |
-| 🌹 / 🌷 | Qavat-qavat **atirgul** (`love_letter.py` / `/`) yoki nafis **lola** (`tulip_letter.py` / `/tulip`) ko'tarilib gullaydi |
+| 🌹 / 🌷 | Qavat-qavat **atirgul** (`love_letter.py` / `/rose`) yoki nafis **lola** (`tulip_letter.py` / `/tulip`) ko'tarilib gullaydi |
 | ✨ | Oltin nurlar, yulduzchalar va tushayotgan gulbarglar tunni bezaydi |
 
 </td>
@@ -112,7 +113,9 @@ python tulip_letter.py --snap 3.5,8.0
 ```
 
 > [!TIP]
-> Veb versiyalarini lokalda ochish uchun: `python -m http.server 4173` va brauzerda `http://localhost:4173` (Atirgul) yoki `http://localhost:4173/tulip.html` (Lola).
+> Veb versiyalarini lokalda ochish uchun: `python -m http.server 4173` va brauzerda `http://localhost:4173` (Ro'yxat), `http://localhost:4173/rose.html` (Atirgul) yoki `http://localhost:4173/tulip.html` (Lola). `/rose` va `/tulip` ko'rinishidagi qisqa URL'lar Vercel'da [vercel.json](vercel.json) orqali avtomatik ishlaydi.
+>
+> Kelajakda asosiy sahifaga yangi gul qo'shish uchun uning `.html` / `.js` faylini yaratib, [gallery.js](gallery.js) ichidagi `FLOWERS` ro'yxatiga 1 ta obyekt qo'shish kifoya.
 
 ---
 
