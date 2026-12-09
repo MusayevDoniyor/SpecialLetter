@@ -29,8 +29,8 @@
       lining: [0.82, 0.44, 0.60],
       interior: [0.60, 0.24, 0.40],
       rayGold: [1.00, 0.84, 0.68],
-      barkDark: [0.22, 0.08, 0.12],
-      barkLight: [0.46, 0.24, 0.28],
+      barkDark: [0.52, 0.26, 0.18],
+      barkLight: [0.92, 0.62, 0.48],
       sakuraDark: [0.76, 0.20, 0.42],
       sakuraMid: [1.00, 0.56, 0.74],
       sakuraLight: [1.00, 0.92, 0.96],
@@ -47,8 +47,8 @@
       lining: [0.54, 0.42, 0.80],
       interior: [0.34, 0.24, 0.58],
       rayGold: [0.84, 0.92, 1.00],
-      barkDark: [0.14, 0.10, 0.26],
-      barkLight: [0.34, 0.26, 0.52],
+      barkDark: [0.38, 0.30, 0.56],
+      barkLight: [0.74, 0.64, 0.92],
       sakuraDark: [0.54, 0.34, 0.86],
       sakuraMid: [0.84, 0.70, 1.00],
       sakuraLight: [0.98, 0.96, 1.00],
@@ -65,8 +65,8 @@
       lining: [0.84, 0.46, 0.34],
       interior: [0.62, 0.28, 0.18],
       rayGold: [1.00, 0.82, 0.44],
-      barkDark: [0.24, 0.10, 0.08],
-      barkLight: [0.50, 0.26, 0.18],
+      barkDark: [0.54, 0.26, 0.16],
+      barkLight: [0.94, 0.62, 0.44],
       sakuraDark: [0.82, 0.24, 0.18],
       sakuraMid: [1.00, 0.54, 0.40],
       sakuraLight: [1.00, 0.92, 0.80],
@@ -83,8 +83,8 @@
       lining: [0.74, 0.18, 0.66],
       interior: [0.48, 0.08, 0.44],
       rayGold: [1.00, 0.66, 0.92],
-      barkDark: [0.18, 0.04, 0.22],
-      barkLight: [0.42, 0.14, 0.48],
+      barkDark: [0.44, 0.16, 0.48],
+      barkLight: [0.84, 0.48, 0.88],
       sakuraDark: [0.72, 0.06, 0.54],
       sakuraMid: [1.00, 0.24, 0.76],
       sakuraLight: [1.00, 0.80, 0.96],
@@ -97,12 +97,12 @@
   ];
 
   const BLOSSOMS = [
-    { x: -0.44, y: -0.10, r: 0.19, rot: 0.2, delay: 0.0 },
-    { x: -0.22, y: -0.42, r: 0.17, rot: 0.8, delay: 0.12 },
-    { x: 0.04, y: -0.06, r: 0.22, rot: -0.3, delay: 0.22 },
-    { x: 0.26, y: -0.28, r: 0.20, rot: 0.5, delay: 0.34 },
-    { x: 0.52, y: -0.46, r: 0.18, rot: -0.6, delay: 0.46 },
-    { x: 0.48, y: 0.02, r: 0.16, rot: 1.1, delay: 0.56 },
+    { x: -0.46, y: -0.10, r: 0.16, rot: 0.2, delay: 0.0 },
+    { x: -0.22, y: -0.44, r: 0.15, rot: 0.8, delay: 0.12 },
+    { x: 0.02, y: -0.02, r: 0.18, rot: -0.3, delay: 0.22 },
+    { x: 0.28, y: -0.28, r: 0.16, rot: 0.5, delay: 0.34 },
+    { x: 0.54, y: -0.48, r: 0.15, rot: -0.6, delay: 0.46 },
+    { x: 0.48, y: 0.04, r: 0.14, rot: 1.1, delay: 0.56 },
   ];
 
   class SakuraScene extends BaseScene {
@@ -146,13 +146,13 @@
             const dx = this.xs[c] - bx;
             const d = Math.hypot(dx, dy);
             if (d > rad) continue;
-            const shade = clamp01(0.45 - 0.35 * (dx / (rad + 1e-4)) - 0.25 * (dy / (rad + 1e-4)));
+            const shade = clamp01(0.55 - 0.38 * (dx / (rad + 1e-4)) - 0.28 * (dy / (rad + 1e-4)));
             const col = [
               lerp(th.barkDark[0], th.barkLight[0], shade),
               lerp(th.barkDark[1], th.barkLight[1], shade),
               lerp(th.barkDark[2], th.barkLight[2], shade),
             ];
-            this.setPixel(rowOff + c, 0.38 + 0.32 * shade, col);
+            this.setPixel(rowOff + c, 0.62 + 0.34 * shade, col);
           }
         }
       }
@@ -263,29 +263,29 @@
           [rootX, rootY],
           [-0.22, 0.16],
           [0.14, -0.14],
-          [0.54 + swayX * 0.5, -0.46 + swayY * 0.5],
-          0.038,
-          0.015,
+          [0.54 + swayX * 0.5, -0.48 + swayY * 0.5],
+          0.052,
+          0.020,
           rise
         );
         // Left blossom twig
         this.drawBranchSegment(
           [-0.18, 0.10],
           [-0.30, 0.02],
-          [-0.38, -0.04],
-          [-0.44 + swayX, -0.10 + swayY],
-          0.024,
-          0.010,
+          [-0.40, -0.04],
+          [-0.46 + swayX, -0.10 + swayY],
+          0.032,
+          0.013,
           prog(rise, 0.25, 0.85)
         );
         // Upper blossom twig
         this.drawBranchSegment(
           [0.02, -0.05],
           [-0.10, -0.20],
-          [-0.16, -0.32],
-          [-0.22 + swayX, -0.42 + swayY],
-          0.022,
-          0.010,
+          [-0.16, -0.34],
+          [-0.22 + swayX, -0.44 + swayY],
+          0.030,
+          0.013,
           prog(rise, 0.40, 0.95)
         );
         // Lower-right twig
@@ -293,9 +293,9 @@
           [0.24, -0.20],
           [0.34, -0.12],
           [0.42, -0.04],
-          [0.48 + swayX, 0.02 + swayY],
-          0.020,
-          0.009,
+          [0.48 + swayX, 0.04 + swayY],
+          0.028,
+          0.012,
           prog(rise, 0.55, 1.0)
         );
 
