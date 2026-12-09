@@ -2,3 +2,6 @@
 __pycache__/
 snap_*.png
 .DS_Store
+.vercel/
+.vercel
+.env*

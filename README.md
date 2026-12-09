@@ -2,7 +2,17 @@
 
 # ♥ &nbsp;S p e c i a l &nbsp; L e t t e r&nbsp; ♥
 
-<sub>✦ &nbsp; a little love letter, written entirely in characters &nbsp; ✦</sub>
+<sub>✦ &nbsp; a little love letter, written entirely in characters — live on the web & desktop &nbsp; ✦</sub>
+
+<br>
+
+**English** · [O'zbekcha](README.uz.md)
+
+<br>
+
+[![Live Demo](https://img.shields.io/badge/Live%20on%20Vercel-special--letter--opal.vercel.app-ff2d55?style=for-the-badge&logo=vercel&labelColor=1a0a0f)](https://special-letter-opal.vercel.app)
+[![GitHub](https://img.shields.io/badge/Maintained%20by-MusayevDoniyor-c94f6d?style=for-the-badge&logo=github&labelColor=1a0a0f)](https://github.com/MusayevDoniyor/SpecialLetter)
+![Python](https://img.shields.io/badge/python-3.10%2B-ffb38a?style=for-the-badge&labelColor=1a0a0f)
 
 <br>
 
@@ -16,121 +26,114 @@
 
 <br>
 
-![Made with love](https://img.shields.io/badge/made%20with-%E2%99%A5-ff2d55?style=for-the-badge&labelColor=1a0a0f)
-![Python](https://img.shields.io/badge/python-3.10%2B-ffb38a?style=for-the-badge&labelColor=1a0a0f)
-![Send it](https://img.shields.io/badge/send%20it%20to-your%20love-c94f6d?style=for-the-badge&labelColor=1a0a0f)
-
 </div>
-
-<br>
 
 ---
 
-<br>
+## 🌐 &nbsp;Open Live (No Setup Needed)
 
-## 💌 &nbsp;What it is
+👉 **[special-letter-opal.vercel.app](https://special-letter-opal.vercel.app)**
 
-A tiny animated love letter that lives in a window. Every pixel you see is a
-character — `.,:;-~=+*ox%#&@` — painted in warm paper tones, deep crimson and
-soft gold. Run it, turn the screen toward someone, and let it play.
+Runs directly in any desktop or mobile browser at **60 FPS** on HTML5 Canvas with GPU-accelerated bloom glow, interactive click/tap heart bursts, and instant theme switching.
 
-<br>
+---
 
-## 🌹 &nbsp;The story it tells
+## 🌹 &nbsp;The Story It Tells
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="55%" valign="top">
 
-| &nbsp; | moment |
+| &nbsp; | Moment |
 |:--:|:--|
-| ✉️ | an envelope drifts in from the stars |
-| ⌨️ | the words **f o r &nbsp; y o u** are typed inside |
-| 🖱️ | a little cursor comes to open it |
-| 💗 | the flap lifts, a heart beats |
-| 🌹 | a rose rises and blooms |
-| ✨ | golden light and sparkles fill the night |
+| ✉️ | An envelope drifts in from the stars |
+| ⌨️ | The words **f o r &nbsp; y o u** are typed inside with a soft shimmer |
+| 🖱️ | A cursor comes to unseal the heart |
+| 💗 | The flap lifts, hearts burst & float upward |
+| 🌹 | A layered rose rises and blooms |
+| ✨ | Golden rays, sparkles, and drifting petals fill the night |
 
 </td>
-<td width="50%" align="center" valign="middle">
+<td width="45%" align="center" valign="middle">
 
-<img src="assets/final.png" alt="The fully bloomed ASCII rose" width="300">
+<img src="assets/final.png" alt="The fully bloomed ASCII rose" width="290">
 
 </td>
 </tr>
 </table>
 
-<br>
+---
 
-## 🕯️ &nbsp;How to open it
+## 🎮 &nbsp;Controls & Themes
+
+Works in both the **Web Version** and the **Python Desktop Version**:
+
+| Key / Action | Effect |
+|:---:|:---|
+| <kbd>Space</kbd> / <kbd>R</kbd> | Replay the letter from the start |
+| <kbd>P</kbd> | Pause / resume |
+| <kbd>←</kbd> / <kbd>→</kbd> | Scrub backward / forward `0.5s` |
+| <kbd>1</kbd> – <kbd>4</kbd> | Switch color theme live (**Classic Crimson**, **Sakura Blush**, **Midnight Violet**, **Golden Velvet**) |
+| <kbd>D</kbd> | Toggle debug HUD (`t`, frame time, FPS, active theme) |
+| <kbd>F</kbd> | Toggle fullscreen |
+| <kbd>H</kbd> | Toggle HUD toolbar visibility *(Web)* |
+| **Click / Tap** | Spawn a ripple and burst of `♥ ✦ *` particles anywhere |
+| <kbd>Esc</kbd> / <kbd>Q</kbd> | Close desktop window *(Python)* |
+
+---
+
+## 🖥️ &nbsp;Run the Desktop Python Version Locally
 
 ```bash
-# 1. get the letter
-git clone https://github.com/arditbe/SpecialLetter.git
+# 1. Clone this repository
+git clone https://github.com/MusayevDoniyor/SpecialLetter.git
 cd SpecialLetter
 
-# 2. give it what it needs
-python3 -m venv .venv
-source .venv/bin/activate
+# 2. Create a virtual environment and install dependencies
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source .venv/bin/activate
+
 pip install numpy pillow
 
-# 3. open it ♥
+# 3. Launch the window ♥
 python love_letter.py
 ```
 
-> [!TIP]
-> On macOS, use a Python with **Tk 8.6+** (for example Homebrew's `python3`).
-> Older system Pythons show a blank window.
-
-<br>
-
-## 🎀 &nbsp;While it's playing
-
-<div align="center">
-
-| key | what it does |
-|:---:|:---|
-| <kbd>Space</kbd> / <kbd>R</kbd> | play the letter again from the start |
-| <kbd>F</kbd> | full screen, for the big moment |
-| <kbd>Esc</kbd> / <kbd>Q</kbd> | close the letter |
-
-</div>
-
-<br>
-
-## 🖋️ &nbsp;Make it yours
-
-Everything personal sits at the top of `love_letter.py`:
-
-```python
-MESSAGE = "for you"   # the words inside the envelope
-SPEED   = 1.5         # higher = faster, lower = slower and dreamier
-FPS     = 60          # frame rate
-```
-
-The colors are there too (`ROSE_MID`, `PAPER`, `RAY_GOLD`, …) if you'd rather
-send a golden rose or a pale pink envelope.
-
-Want a still image to send instead? Grab any moment as a PNG:
+Export still PNG frames at exact timestamps:
 
 ```bash
 python love_letter.py --snap 3.5,8.0
 ```
 
-<br>
+> [!TIP]
+> You can also preview the web version locally with `python -m http.server 4173` and visit `http://localhost:4173`.
 
 ---
 
+## 🖋️ &nbsp;Customization
+
+In both [app.js](app.js) and [love_letter.py](love_letter.py), `"for you"` stays at the heart of the envelope:
+
+```python
+MESSAGE = "for you"   # kept intact as the signature message
+SPEED   = 1.5         # higher = faster, lower = slower and dreamier
+FPS     = 60          # target frame rate
+```
+
+- **4 Built-in Palettes** in `THEMES`: `Classic Crimson`, `Sakura Blush`, `Midnight Violet`, and `Golden Velvet`.
+
+---
+
+## 🙏 &nbsp;Credits & Attribution
+
+- Customized, enhanced (60 FPS HTML5 Canvas web port, 4 live themes, falling petals, interactive click bursts, pause/scrub/debug controls, Windows DPI support, and Vercel deployment) and maintained by **[MusayevDoniyor](https://github.com/MusayevDoniyor)**.
+- Based on the original ASCII love letter project **[arditbe/SpecialLetter](https://github.com/arditbe/SpecialLetter)** by **arditbe**.
+
 <div align="center">
 
-<br>
-
-<sub>made late at night, with a lot of ♥</sub>
-
-<br>
-
-**✦ &nbsp; send this to your love &nbsp; ✦**
-
-<br>
+**✦ &nbsp; made with ♥ &nbsp; ✦**
 
 </div>
