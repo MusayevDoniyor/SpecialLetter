@@ -489,11 +489,36 @@
       }
     }
 
-    drawEnvFront(ey0, cFlap) {
+    clipEnvelopePocket(ey0, hideAmt) {
+      if (hideAmt >= 0.96) return;
+      const revealLower = smooth(prog(hideAmt, 0.22, 0.94));
+      const ey1 = ey0 + ENV_H;
+      const { R, C, xs, ys } = this;
+      for (let r = 0; r < R; r++) {
+        const v = ys[r];
+        if (v < ey0) continue;
+        const rowOff = r * C;
+        const belowBottom = v > ey1 - 0.015;
+        for (let c = 0; c < C; c++) {
+          if (!belowBottom && Math.abs(xs[c]) <= ENV_HW - 0.015) continue;
+          const idx = rowOff + c;
+          if (this.lum[idx] > 0.01) {
+            this.lum[idx] *= revealLower;
+            if (this.lum[idx] <= 0.02) {
+              this.lum[idx] = 0;
+              this.chr[idx] = -1;
+            }
+          }
+        }
+      }
+    }
+
+    drawEnvFront(ey0, cFlap, hideAmt = 0) {
       const { R, C, xs, ys, au, inx, envKeep, envEdge, noise } = this;
       const ey1 = ey0 + ENV_H;
       const ym = ey0 + 0.52 * ENV_H;
       const th = this.theme;
+      const opaqueMask = hideAmt < 0.08;
 
       for (let r = 0; r < R; r++) {
         const v = ys[r];
@@ -524,6 +549,8 @@
             this.setPixel(idx, l + 0.03 * noise[idx], th.paper);
           } else if (envEdge[idx]) {
             this.setPixel(idx, 0.95, th.rayGold);
+          } else if (opaqueMask) {
+            this.setPixel(idx, 0.0, BLACK);
           }
         }
       }
@@ -549,6 +576,8 @@
                 this.setPixel(idx, l + 0.03 * noise[idx], th.paperFlap);
               } else if (envEdge[idx]) {
                 this.setPixel(idx, 0.95, th.rayGold);
+              } else if (opaqueMask) {
+                this.setPixel(idx, 0.0, BLACK);
               }
             }
           }
@@ -1216,8 +1245,11 @@
       this.drawStars(t);
       this.drawRays(t, hxS, hyS, shine, Rr);
       this.drawEnvBack(ey0, cFlap);
-      if (t >= T_RISE[0]) this.drawRose(t, px, pv, hv, bloom, grow, sway, shine, Rr);
-      this.drawEnvFront(ey0, cFlap);
+      if (t >= T_RISE[0]) {
+        this.drawRose(t, px, pv, hv, bloom, grow, sway, shine, Rr);
+        this.clipEnvelopePocket(ey0, hide);
+      }
+      this.drawEnvFront(ey0, cFlap, hide);
       this.drawText(t, ey0);
       if (t < T_CLICK + 0.25) {
         const hover = smooth(prog(t, T_CUR_IN[1] - 0.2, T_CUR_IN[1] + 0.15));
