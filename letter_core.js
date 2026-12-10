@@ -124,6 +124,7 @@
   class MusicBox {
     constructor() {
       this.ctx = null;
+      this.masterGain = null;
       this.enabled = false;
       this.unsealPlayed = false;
       this.bloomPlayed = false;
@@ -135,16 +136,24 @@
 
     _ensureCtx() {
       if (this.ctx) {
-        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        if (this.ctx.state === "suspended" && this.enabled) {
+          this.ctx.resume().catch(() => {});
+        }
         return this.ctx;
       }
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       try {
         this.ctx = new AC();
-        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.setValueAtTime(this.enabled ? 1 : 0, this.ctx.currentTime);
+        this.masterGain.connect(this.ctx.destination);
+        if (this.ctx.state === "suspended" && this.enabled) {
+          this.ctx.resume().catch(() => {});
+        }
       } catch {
         this.ctx = null;
+        this.masterGain = null;
       }
       return this.ctx;
     }
@@ -152,12 +161,28 @@
     toggle(btn) {
       this.enabled = !this.enabled;
       if (this.enabled) {
-        this._ensureCtx();
+        const ctx = this._ensureCtx();
+        if (ctx && this.masterGain) {
+          this.masterGain.gain.cancelScheduledValues(ctx.currentTime);
+          this.masterGain.gain.setTargetAtTime(1.0, ctx.currentTime, 0.015);
+        }
         this.playSequence([659.25, 987.77, 1318.51], 0.08, 0.045);
+      } else if (this.ctx) {
+        const ctx = this.ctx;
+        if (this.masterGain) {
+          this.masterGain.gain.cancelScheduledValues(ctx.currentTime);
+          this.masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.015);
+        }
+        setTimeout(() => {
+          if (!this.enabled && this.ctx && this.ctx.state === "running") {
+            this.ctx.suspend().catch(() => {});
+          }
+        }, 45);
       }
       if (btn) {
-        btn.textContent = this.enabled ? "Sound: On" : "Sound";
+        btn.textContent = this.enabled ? "♪ On" : "♪ Off";
         btn.classList.toggle("is-active", this.enabled);
+        btn.setAttribute("aria-pressed", String(this.enabled));
       }
       return this.enabled;
     }
@@ -195,7 +220,7 @@
       osc1.connect(g);
       osc2.connect(g2);
       g2.connect(g);
-      g.connect(ctx.destination);
+      g.connect(this.masterGain || ctx.destination);
 
       osc1.start(t0);
       osc2.start(t0);
