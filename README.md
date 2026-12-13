@@ -38,6 +38,7 @@
 - 🎁 **Gift Box Edition (Web):** **[special-letter-opal.vercel.app/gift](https://special-letter-opal.vercel.app/gift)** *(rotating surprise each replay)*
 - 🎄 **Pine Tree Edition (Web):** **[special-letter-opal.vercel.app/tree](https://special-letter-opal.vercel.app/tree)** *(blinking ornaments & snow)*
 - 🌸 **Sakura Branch (Web):** **[special-letter-opal.vercel.app/sakura](https://special-letter-opal.vercel.app/sakura)** *(5-petal cherry blossoms & wind petals)*
+- 🌺 **Orchid (Web):** **[special-letter-opal.vercel.app/orchid](https://special-letter-opal.vercel.app/orchid)** *(a graceful spray of detailed orchids)*
 
 Every edition runs directly in any desktop or mobile browser at **60 FPS** on HTML5 Canvas with GPU-accelerated bloom glow, **3D gyroscope / pointer parallax**, interactive click/tap bursts, and instant theme switching.
 
@@ -55,7 +56,7 @@ Every edition runs directly in any desktop or mobile browser at **60 FPS** on HT
 | ⌨️ | The words **f o r &nbsp; y o u** are typed inside with a soft shimmer |
 | 🖱️ | A cursor comes to unseal the heart |
 | 💗 | The flap lifts, hearts burst & float upward |
-| 🌹 / 🌷 | A layered **rose** (`love_letter.py` / `/rose`) or sweeping **tulip** (`tulip_letter.py` / `/tulip`) rises and blooms |
+| 🌹 / 🌷 / 🌺 | A layered **rose** (`love_letter.py` / `/rose`), sweeping **tulip** (`tulip_letter.py` / `/tulip`), or graceful **orchid** (`/orchid`) rises and blooms |
 | ✨ | Golden rays, sparkles, and drifting petals fill the night |
 
 </td>
@@ -116,7 +117,7 @@ python tulip_letter.py --snap 3.5,8.0
 ```
 
 > [!TIP]
-> You can also preview the web versions locally with `python -m http.server 4173` and visit `http://localhost:4173` (Collection), `/rose.html`, `/tulip.html`, `/gift.html`, `/tree.html`, or `/sakura.html`. Clean URLs (`/rose`, `/tulip`, `/gift`, `/tree`, `/sakura`) work automatically on Vercel via [vercel.json](vercel.json).
+> You can also preview the web versions locally with `python -m http.server 4173` and visit `http://localhost:4173` (Collection), `/rose.html`, `/tulip.html`, `/gift.html`, `/tree.html`, `/sakura.html`, or `/orchid.html`. Clean URLs (`/rose`, `/tulip`, `/gift`, `/tree`, `/sakura`, `/orchid`) work automatically on Vercel via [vercel.json](vercel.json).
 >
 > To add a new flower edition to `/` later, create its `.html` + `.js` files and append one entry to `FLOWERS` in [gallery.js](gallery.js).
 
@@ -134,7 +135,7 @@ FPS     = 60          # target frame rate
 
 - **4 Built-in Palettes** in `THEMES`: `Classic Crimson` / `Classic Tulip`, `Sakura Blush`, `Midnight Violet`, and `Golden Velvet`.
 - **Shareable URL Parameters (Web)**: Pass `?msg=your+text` (or `?to=Name` for `"for Name"`, max 24 chars), `?from=YourName` (defaults to `anonym` when blank), and `?theme=1..4` — or use **✦ Customize link** right on `/` to build and copy a personalized link while keeping `"for you"` as the default.
-- **Built-in Web Audio Music Box**: Click **Sound** (or press <kbd>M</kbd>) inside any web edition for synthesized music-box chimes synchronized with envelope opening, blooming, and interactive taps.
+- **Built-in Web Audio Music Box**: Sound is enabled by default in each web edition. Click **Sound** (or press <kbd>M</kbd>) to toggle synthesized chimes synchronized with envelope opening, blooming, and interactive taps. Browsers may wait for the first tap/click before playing audio.
 
 ---
 

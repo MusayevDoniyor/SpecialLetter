@@ -125,7 +125,7 @@
     constructor() {
       this.ctx = null;
       this.masterGain = null;
-      this.enabled = false;
+      this.enabled = true;
       this.unsealPlayed = false;
       this.bloomPlayed = false;
       this.lastAmbient = -10;

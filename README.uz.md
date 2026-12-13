@@ -38,6 +38,7 @@
 - 🎁 **Sovg'a qutisi (Gift Box, Web):** **[special-letter-opal.vercel.app/gift](https://special-letter-opal.vercel.app/gift)** *(har safar har xil syurpriz)*
 - 🎄 **Archa (Pine Tree, Web):** **[special-letter-opal.vercel.app/tree](https://special-letter-opal.vercel.app/tree)** *(yonib turuvchi o'yinchoqlar va qor)*
 - 🌸 **Sakura shoxchasi (Web):** **[special-letter-opal.vercel.app/sakura](https://special-letter-opal.vercel.app/sakura)** *(5 bargli sakura gullari va shamoldagi gulbarglar)*
+- 🌺 **Orxideya (Web):** **[special-letter-opal.vercel.app/orchid](https://special-letter-opal.vercel.app/orchid)** *(nozik, mayda detallarga ega orxideyalar)*
 
 Barcha versiyalar istalgan telefon yoki kompyuter brauzerida **60 FPS** da silliq ishlaydi: GPU-tezlashtirilgan nur (*bloom*), **3D gyroscope / kursor parallax**, ekranga bosganda chiqadigan uchqunlar va 4 ta rang temasi mavjud.
 
@@ -55,7 +56,7 @@ Barcha versiyalar istalgan telefon yoki kompyuter brauzerida **60 FPS** da silli
 | ⌨️ | Ichida **f o r &nbsp; y o u** so'zlari mayin jilva bilan yoziladi |
 | 🖱️ | Kichkina kursor kelib yurakchani bosadi |
 | 💗 | Konvert ochilib, yurakchalar uchib chiqadi |
-| 🌹 / 🌷 | Qavat-qavat **atirgul** (`love_letter.py` / `/rose`) yoki nafis **lola** (`tulip_letter.py` / `/tulip`) ko'tarilib gullaydi |
+| 🌹 / 🌷 / 🌺 | Qavat-qavat **atirgul** (`love_letter.py` / `/rose`), nafis **lola** (`tulip_letter.py` / `/tulip`) yoki nozik **orxideya** (`/orchid`) ko'tarilib gullaydi |
 | ✨ | Oltin nurlar, yulduzchalar va tushayotgan gulbarglar tunni bezaydi |
 
 </td>
@@ -116,7 +117,7 @@ python tulip_letter.py --snap 3.5,8.0
 ```
 
 > [!TIP]
-> Veb versiyalarini lokalda ochish uchun: `python -m http.server 4173` va brauzerda `http://localhost:4173` (Ro'yxat), `/rose.html`, `/tulip.html`, `/gift.html`, `/tree.html` yoki `/sakura.html`. `/rose`, `/tulip`, `/gift`, `/tree`, `/sakura` ko'rinishidagi qisqa URL'lar Vercel'da [vercel.json](vercel.json) orqali avtomatik ishlaydi.
+> Veb versiyalarini lokalda ochish uchun: `python -m http.server 4173` va brauzerda `http://localhost:4173` (Ro'yxat), `/rose.html`, `/tulip.html`, `/gift.html`, `/tree.html`, `/sakura.html` yoki `/orchid.html`. `/rose`, `/tulip`, `/gift`, `/tree`, `/sakura`, `/orchid` ko'rinishidagi qisqa URL'lar Vercel'da [vercel.json](vercel.json) orqali avtomatik ishlaydi.
 >
 > Kelajakda asosiy sahifaga yangi gul qo'shish uchun uning `.html` / `.js` faylini yaratib, [gallery.js](gallery.js) ichidagi `FLOWERS` ro'yxatiga 1 ta obyekt qo'shish kifoya.
 
@@ -134,7 +135,7 @@ FPS     = 60          # kadr chastotasi
 
 - `THEMES` ro'yxatida 4 ta tayyor rang palitrasi bor: `Classic Crimson` / `Classic Tulip`, `Sakura Blush`, `Midnight Violet`, `Golden Velvet`.
 - **Shaxsiylashtirilgan URL parametrlar (Web)**: Linkka `?msg=matn` (yoki `"for Name"` uchun `?to=Name`, maks. 24 belgi), `?from=Ism` (bo'sh qolsa `anonym` chiqadi) va `?theme=1..4` qo'shish mumkin — yoki `/` sahifasidagi **✦ Customize link** tugmasi orqali tayyor link yasab nusxalash mumkin (bo'sh qolsa default `"for you"` saqlanadi).
-- **Musiqa qutisi ovozi (Web Audio Music Box)**: Istalgan veb sahifada **Sound** tugmasi (yoki <kbd>M</kbd>) bosilganda konvert ochilishi, gullash va ekran bosilishiga mos mayin musiqa qutisi ohanglari chalinadi.
+- **Musiqa qutisi ovozi (Web Audio Music Box)**: Ovoz veb sahifalarda sukut bo‘yicha yoqilgan. **Sound** tugmasi (yoki <kbd>M</kbd>) orqali o‘chirib-yoqish mumkin. Brauzer autoplayni cheklasa, ovoz ilk bosish yoki tegishdan keyin boshlanadi.
 
 ---
 

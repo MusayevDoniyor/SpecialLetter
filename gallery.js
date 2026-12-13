@@ -221,6 +221,51 @@
           "/  ✿"
         ].join("\n")
       ]
+    },
+    {
+      index: "06",
+      title: "Orchid",
+      tag: "/orchid",
+      href: "/orchid",
+      description: "A graceful spray of porcelain orchids with a bright, detailed lip",
+      accent: "#e8cbd9",
+      glow: "rgba(232, 203, 217, 0.28)",
+      themes: [
+        { name: "Porcelain Orchid", color: "#f5e9ef" },
+        { name: "Blush Orchid", color: "#f3a9c3" },
+        { name: "Moonlit Orchid", color: "#b9a5e8" },
+        { name: "Golden Orchid", color: "#e7bf62" }
+      ],
+      asciiFrames: [
+        [
+          "   ✿",
+          "  /|\\",
+          "   |",
+          "  / \\",
+          "   |"
+        ].join("\n"),
+        [
+          " ✿ ❀",
+          "  \\|/",
+          "   |",
+          "  / \\",
+          "   |"
+        ].join("\n"),
+        [
+          "✿ ✦ ❀",
+          "  \\|/",
+          "   |",
+          "  / \\",
+          "   |"
+        ].join("\n"),
+        [
+          "*✿ ✦ ❀*",
+          "  \\|/",
+          "   |",
+          "  / \\",
+          "   |"
+        ].join("\n")
+      ]
     }
   ];
 
