@@ -56,6 +56,25 @@ textarea {
   cursor: pointer;
 }
 
+.letter-note-overlay {
+  position: absolute;
+  z-index: 2;
+  left: 10%;
+  right: 10%;
+  bottom: max(112px, calc(9vh + 48px));
+  max-width: 640px;
+  max-height: 3.2em;
+  overflow: hidden;
+  margin: 0 auto;
+  color: var(--note-color, #ead4dc);
+  font: 400 clamp(15px, 1.8vw, 19px) / 1.55 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.015em;
+  text-align: center;
+  text-wrap: pretty;
+  text-shadow: 0 0 14px rgba(245, 221, 231, 0.24);
+  pointer-events: none;
+}
+
 .hud {
   position: fixed;
   inset: auto 0 max(14px, env(safe-area-inset-bottom)) 0;
@@ -389,6 +408,12 @@ body.landing {
   outline: none;
   border-color: var(--panel-accent, rgba(255, 130, 158, 0.7));
   box-shadow: 0 0 0 2px rgba(255, 92, 128, 0.18);
+}
+
+.customizer-note {
+  min-height: 74px;
+  resize: vertical;
+  line-height: 1.5;
 }
 
 .customizer-output {

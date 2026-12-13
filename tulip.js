@@ -7,12 +7,13 @@
     .trim()
     .slice(0, 24);
   const RAW_FROM = (PARAMS.get("from") || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, 20);
+  const NOTE = (PARAMS.get("note") || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, 72);
   const FROM = RAW_FROM || "anonym";
   const MESSAGE = RAW_MSG || "for you";
   const SPEED = 1.5;
   const RAMP = " .,:;-~=+*ox%#&@";
   const EXTRA = "♥*+·-|_✦~";
-  const CHARS = Array.from(new Set((RAMP + EXTRA + MESSAGE + "— " + FROM).split("")));
+  const CHARS = Array.from(new Set((RAMP + EXTRA + MESSAGE + "— " + FROM + NOTE).split("")));
   const CHAR_INDEX = Object.fromEntries(CHARS.map((c, i) => [c, i]));
   const N_RAMP = RAMP.length;
 
@@ -673,6 +674,33 @@
             this.put(r, cc, "♥", th.tulipLight, pulse);
           }
         }
+      }
+    }
+
+    drawNote(t, ey0) {
+      if (!NOTE) return;
+      const maxLine = 24, lines = [];
+      let line = "";
+      for (const word of NOTE.split(/\s+/)) {
+        const next = line ? `${line} ${word}` : word;
+        if (next.length > maxLine && line) { lines.push(line); line = word; }
+        else line = next;
+      }
+      if (line) lines.push(line);
+      const clipped = lines.slice(0, 3);
+      const start = T_TYPE + Math.min(MESSAGE.length, 24) * TYPE_STEP + 0.18;
+      const shown = Math.max(0, Math.floor((t - start) / TYPE_STEP));
+      const midRow = this.R - 10;
+      const firstRow = midRow - Math.floor((clipped.length - 1) / 2);
+      let cursor = 0;
+      for (let i = 0; i < clipped.length; i++) {
+        const text = clipped[i], [_, midCol] = this.cell(0, 0);
+        const firstCol = midCol - Math.floor(text.length / 2);
+        for (let j = 0; j < text.length; j++, cursor++) {
+          if (cursor >= shown) return;
+          if (text[j] !== " ") this.put(firstRow + i, firstCol + j, text[j], this.theme.textCol, 0.84);
+        }
+        cursor++;
       }
     }
 
@@ -1344,6 +1372,10 @@
 
   const canvas = document.getElementById("canvas");
   const displayCtx = canvas.getContext("2d", { alpha: false });
+  const noteOverlay = document.createElement("p");
+  noteOverlay.className = "letter-note-overlay";
+  noteOverlay.hidden = true;
+  canvas.parentElement.appendChild(noteOverlay);
   const hud = document.getElementById("hud");
   const debugPill = document.getElementById("debugPill");
   const btnReplay = document.getElementById("btnReplay");
@@ -1547,7 +1579,18 @@
   setTheme(themeIdx);
   bumpHudIdle();
 
-  function frame() {
+    function drawNoteOverlay(t) {
+      if (!NOTE) return;
+      if (!scene) { noteOverlay.hidden = true; return; }
+      const start = T_TYPE + Math.min(MESSAGE.length, 24) * TYPE_STEP + 0.18;
+      const shown = Math.max(0, Math.floor((t - start) / TYPE_STEP));
+      const color = scene.theme.textCol.map((value) => Math.round(value * 255));
+      noteOverlay.style.setProperty("--note-color", `rgb(${color[0]}, ${color[1]}, ${color[2]})`);
+      noteOverlay.textContent = NOTE.slice(0, shown);
+      noteOverlay.hidden = shown <= 0;
+    }
+
+    function frame() {
     const start = performance.now();
     const t = currentT(start / 1000);
     if (musicBox) musicBox.onTime(t, paused);
@@ -1556,6 +1599,7 @@
       scene.tiltY = lerp(scene.tiltY || 0, targetTiltY, 0.08);
     }
     scene.render(t, displayCtx);
+      drawNoteOverlay(t);
     const spent = performance.now() - start;
     lastFrameMs = lastFrameMs * 0.85 + spent * 0.15;
     if (showDebug) {

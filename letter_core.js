@@ -114,11 +114,15 @@
       .trim()
       .slice(0, 20);
     const from = rawFrom || "anonym";
+    const note = (params.get("note") || "")
+      .replace(/[\r\n\t]+/g, " ")
+      .trim()
+      .slice(0, 72);
     const rawTheme = Number.parseInt(params.get("theme") || "", 10);
     const themeIdx = Number.isInteger(rawTheme) && rawTheme >= 1 && rawTheme <= themesLength
       ? rawTheme - 1
       : 0;
-    return { params, message, from, themeIdx };
+    return { params, message, from, note, themeIdx };
   }
 
   class MusicBox {
@@ -264,9 +268,10 @@
       this.theme = options.theme;
       this.message = options.message || "for you";
       this.from = options.from || parseParams(1).from;
+      this.note = options.note || "";
 
       const extraChars = options.extraChars || "";
-      this.chars = Array.from(new Set((RAMP + BASE_EXTRA + extraChars + this.message + "— " + this.from).split("")));
+      this.chars = Array.from(new Set((RAMP + BASE_EXTRA + extraChars + this.message + "— " + this.from + this.note).split("")));
       this.charIndex = Object.fromEntries(this.chars.map((c, i) => [c, i]));
 
       const minDim = Math.min(W, H);
@@ -751,6 +756,34 @@
       }
     }
 
+    drawNote(t, ey0) {
+      if (!this.note) return;
+      const maxLine = 24, lines = [];
+      let line = "";
+      for (const word of this.note.split(/\s+/)) {
+        const next = line ? `${line} ${word}` : word;
+        if (next.length > maxLine && line) { lines.push(line); line = word; }
+        else line = next;
+      }
+      if (line) lines.push(line);
+      const clipped = lines.slice(0, 3);
+      const start = T_TYPE + Math.min(this.message.length, 24) * TYPE_STEP + 0.18;
+      const shown = Math.max(0, Math.floor((t - start) / TYPE_STEP));
+      const midRow = this.R - 10;
+      const firstRow = midRow - Math.floor((clipped.length - 1) / 2);
+      const color = this.theme.textCol;
+      let cursor = 0;
+      for (let i = 0; i < clipped.length; i++) {
+        const text = clipped[i], [_, midCol] = this.cell(0, 0);
+        const firstCol = midCol - Math.floor(text.length / 2);
+        for (let j = 0; j < text.length; j++, cursor++) {
+          if (cursor >= shown) return;
+          if (text[j] !== " ") this.put(firstRow + i, firstCol + j, text[j], color, 0.84);
+        }
+        cursor++;
+      }
+    }
+
     drawSparkles(t, hx, hy, amt, Rr = 0.36) {
       if (amt <= 0) return;
       const th = this.theme;
@@ -1083,6 +1116,10 @@
   function runApp(config) {
     const canvas = document.getElementById("canvas");
     const displayCtx = canvas.getContext("2d", { alpha: false });
+    const noteOverlay = document.createElement("p");
+    noteOverlay.className = "letter-note-overlay";
+    noteOverlay.hidden = true;
+    canvas.parentElement.appendChild(noteOverlay);
     const hud = document.getElementById("hud");
     const debugPill = document.getElementById("debugPill");
     const btnReplay = document.getElementById("btnReplay");
@@ -1094,7 +1131,7 @@
     const themeDots = Array.from(document.querySelectorAll(".theme-dot"));
 
     const { themes, createScene, onReplay, onPointerDown, getDebugExtra } = config;
-    const { params, message, from, themeIdx: initialTheme } = parseParams(themes.length);
+    const { params, message, from, note, themeIdx: initialTheme } = parseParams(themes.length);
     const musicBox = new MusicBox();
 
     let scene = null;
@@ -1158,7 +1195,16 @@
       canvas.width = W;
       canvas.height = H;
       scene = createScene(W, H, themeIdx, message, params, scene, from);
-      if (scene) scene.from = from;
+      if (scene) {
+        scene.from = from;
+        scene.note = note;
+        for (const ch of note) {
+          if (scene.charIndex[ch] === undefined) {
+            scene.charIndex[ch] = scene.chars.length;
+            scene.chars.push(ch);
+          }
+        }
+      }
     }
 
     function setTheme(idx) {
@@ -1306,6 +1352,16 @@
     setTheme(themeIdx);
     bumpHudIdle();
 
+    function drawNoteOverlay(t) {
+      if (!scene || !note) { noteOverlay.hidden = true; return; }
+      const start = T_TYPE + Math.min(message.length, 24) * TYPE_STEP + 0.18;
+      const shown = Math.max(0, Math.floor((t - start) / TYPE_STEP));
+      const color = scene.theme.textCol.map((value) => Math.round(value * 255));
+      noteOverlay.style.setProperty("--note-color", `rgb(${color[0]}, ${color[1]}, ${color[2]})`);
+      noteOverlay.textContent = note.slice(0, shown);
+      noteOverlay.hidden = shown <= 0;
+    }
+
     function frame() {
       const start = performance.now();
       const t = currentT(start / 1000);
@@ -1315,6 +1371,7 @@
         scene.tiltY = lerp(scene.tiltY || 0, targetTiltY, 0.08);
       }
       scene.render(t, displayCtx);
+      drawNoteOverlay(t);
       const spent = performance.now() - start;
       lastFrameMs = lastFrameMs * 0.85 + spent * 0.15;
       if (showDebug) {

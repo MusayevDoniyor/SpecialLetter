@@ -134,7 +134,7 @@ FPS     = 60          # target frame rate
 ```
 
 - **4 Built-in Palettes** in `THEMES`: `Classic Crimson` / `Classic Tulip`, `Sakura Blush`, `Midnight Violet`, and `Golden Velvet`.
-- **Shareable URL Parameters (Web)**: Pass `?msg=your+text` (or `?to=Name` for `"for Name"`, max 24 chars), `?from=YourName` (defaults to `anonym` when blank), and `?theme=1..4` — or use **✦ Customize link** right on `/` to build and copy a personalized link while keeping `"for you"` as the default.
+- **Shareable URL Parameters (Web)**: Pass `?msg=your+text` (or `?to=Name` for `"for Name"`, max 24 chars), `?from=YourName` (defaults to `anonym`), and the optional `?note=your+letter+text` (up to 72 chars), plus `?theme=1..4`. Or use **✦ Customize link** on `/` to set the recipient/greeting, sender, optional letter note, flower, and theme in one link.
 - **Built-in Web Audio Music Box**: Sound is enabled by default in each web edition. Click **Sound** (or press <kbd>M</kbd>) to toggle synthesized chimes synchronized with envelope opening, blooming, and interactive taps. Browsers may wait for the first tap/click before playing audio.
 
 ---

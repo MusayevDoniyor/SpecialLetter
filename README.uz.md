@@ -134,7 +134,7 @@ FPS     = 60          # kadr chastotasi
 ```
 
 - `THEMES` ro'yxatida 4 ta tayyor rang palitrasi bor: `Classic Crimson` / `Classic Tulip`, `Sakura Blush`, `Midnight Violet`, `Golden Velvet`.
-- **Shaxsiylashtirilgan URL parametrlar (Web)**: Linkka `?msg=matn` (yoki `"for Name"` uchun `?to=Name`, maks. 24 belgi), `?from=Ism` (bo'sh qolsa `anonym` chiqadi) va `?theme=1..4` qo'shish mumkin — yoki `/` sahifasidagi **✦ Customize link** tugmasi orqali tayyor link yasab nusxalash mumkin (bo'sh qolsa default `"for you"` saqlanadi).
+- **Shaxsiylashtirilgan URL parametrlar (Web)**: Linkka qabul qiluvchi/salomlashuv uchun `?msg=matn` (yoki `?to=Ism`, maks. 24 belgi), yuboruvchi uchun `?from=Ism` va ixtiyoriy xat matni uchun `?note=matn` (maks. 72 belgi) qo‘shish mumkin. Bularni gul, tema va yuboruvchi bilan birga `/` sahifasidagi **✦ Customize link** orqali bitta linkka sozlash mumkin; bo‘sh qoldirilgan xat matni linkka qo‘shilmaydi.
 - **Musiqa qutisi ovozi (Web Audio Music Box)**: Ovoz veb sahifalarda sukut bo‘yicha yoqilgan. **Sound** tugmasi (yoki <kbd>M</kbd>) orqali o‘chirib-yoqish mumkin. Brauzer autoplayni cheklasa, ovoz ilk bosish yoki tegishdan keyin boshlanadi.
 
 ---
